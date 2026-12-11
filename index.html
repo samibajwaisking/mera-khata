@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ur-Latn">
+<head>
+<meta charset="utf-8">
+<title>Mera Khata</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a5f48">
+<meta name="author" content="Sami Bajwa">
+<meta property="og:title" content="Mera Khata">
+<meta property="og:description" content="Free offline udhaar khata (ledger) app in Roman Urdu for small businesses.">
+<meta property="og:type" content="website">
+<meta name="description" content="Mera Khata: free, offline udhaar khata (ledger) app in Roman Urdu for small businesses.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#f4f6f3;--card:#fff;--tx:#1b2320;--mu:#6a746f;--pr:#0f7a5a;--rd:#c0392b;--gn:#12805c;--bd:#e2e7e2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111816;--card:#1a2420;--tx:#e8eeea;--mu:#93a09a;--pr:#3fb68f;--rd:#ef7b6d;--gn:#4cc79d;--bd:#2a3530}}
+:root[data-theme="dark"]{--bg:#111816;--card:#1a2420;--tx:#e8eeea;--mu:#93a09a;--pr:#3fb68f;--rd:#ef7b6d;--gn:#4cc79d;--bd:#2a3530}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:520px;margin:0 auto;padding:16px 14px 96px}
+h1{font-size:22px;margin:4px 0 12px}
+.row{display:flex;gap:10px;align-items:center}
+.sp{justify-content:space-between}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.sum b{display:block;font-size:20px}
+.lbl{font-size:13px;color:var(--mu)}
+.g{color:var(--gn)}.r{color:var(--rd)}
+.tabs{display:flex;gap:8px;margin:12px 0 8px}
+.tab{flex:1;padding:8px;border-radius:20px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:14px}
+.tab.on{background:var(--pr);border-color:var(--pr);color:#fff}
+input,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;margin:4px 0 10px}
+.item{display:flex;justify-content:space-between;align-items:center;padding:13px 14px;margin-bottom:8px;cursor:pointer}
+.item small{color:var(--mu)}
+.btn{border:0;border-radius:12px;padding:13px;font:inherit;font-weight:600;color:#fff;flex:1;background:var(--pr)}
+.btn.rd{background:var(--rd)}.btn.gn{background:var(--gn)}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--bd)}
+.fab{position:fixed;right:max(16px,calc(50% - 244px));bottom:calc(18px + env(safe-area-inset-bottom,0px));border-radius:28px;padding:14px 20px;box-shadow:0 4px 14px rgba(0,0,0,.25);flex:none}
+.back{background:none;border:0;color:var(--pr);font:inherit;font-weight:600;padding:6px 0}
+.big{font-size:28px;font-weight:700}
+.ent{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--bd)}
+.ent:last-child{border:0}
+.x{background:none;border:0;color:var(--mu);font-size:13px;padding:4px 6px}
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:20}
+#sheet.on{display:flex}
+#sheet>div{background:var(--bg);width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:9px 16px;border-radius:20px;font-size:14px;display:none;z-index:30}
+.empty{text-align:center;color:var(--mu);padding:28px 8px}
+textarea{width:100%;min-height:90px;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;margin:4px 0 10px}
+a.btn{text-decoration:none;text-align:center;display:block}
+#lock{position:fixed;inset:0;background:var(--bg);z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:8px}
+#lock.on{display:flex}
+.warn{color:var(--rd);font-size:13px}
+@media print{.btn,.back,.x,.fab,.tabs,#sheet,#toast,#q,.gear{display:none!important}body{background:#fff;color:#000}}
+:root{--g1:#0a5f48;--g2:#17a67e;--sh:0 6px 20px rgba(15,60,45,.10)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g1:#0b3d31;--g2:#14866a;--sh:0 6px 20px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--g1:#0b3d31;--g2:#14866a;--sh:0 6px 20px rgba(0,0,0,.35)}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{animation:fi .35s ease}@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.top h1{margin:0;font-size:23px;font-weight:800;letter-spacing:-.3px}
+.gear{width:42px;height:42px;border-radius:50%;border:1px solid var(--bd);background:var(--card);font-size:18px;box-shadow:var(--sh)}
+.hero{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border-radius:24px;padding:20px;margin-bottom:16px;box-shadow:var(--sh);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.12)}
+.lbl2{font-size:13px;opacity:.85}
+.net{font-size:34px;font-weight:800;letter-spacing:-1px;margin:2px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.two>div{background:rgba(255,255,255,.16);border-radius:14px;padding:10px 12px}
+.two span{display:block;font-size:12px;opacity:.9}.two b{font-size:17px}
+.card{border-radius:18px;box-shadow:var(--sh)}
+.item{gap:12px;transition:transform .15s}.item:active{transform:scale(.98)}
+.mid{flex:1;min-width:0}
+.av{width:44px;height:44px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex:none}
+.amt{text-align:right}.amt b{font-size:17px}
+.tabs{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:4px;gap:4px}
+.tab{border:0;background:transparent;color:var(--mu);border-radius:12px;font-weight:600}
+.tab.on{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;box-shadow:0 3px 10px rgba(15,120,90,.35)}
+input,select,textarea{border-radius:14px;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--pr);box-shadow:0 0 0 3px color-mix(in srgb,var(--pr) 25%,transparent)}
+.btn{border-radius:14px;box-shadow:0 4px 12px rgba(0,0,0,.12);transition:transform .12s}.btn:active{transform:scale(.97)}
+.btn:not(.rd):not(.gn):not(.ghost){background:linear-gradient(135deg,var(--g1),var(--g2))}
+.btn.ghost{box-shadow:none}
+.fab{background:linear-gradient(135deg,var(--g1),var(--g2))}
+.phero{border-radius:24px;padding:18px;margin:6px 0 14px;color:#fff;background:linear-gradient(135deg,#5f6b66,#8a9690);box-shadow:var(--sh)}
+.phero.pg{background:linear-gradient(135deg,var(--g1),var(--g2))}
+.phero.pr{background:linear-gradient(135deg,#a8321f,#e0634f)}
+.phero .big{font-size:34px;font-weight:800;margin:12px 0 2px;letter-spacing:-1px}
+.phero small{opacity:.85}
+.ic{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none;margin-right:12px}
+.ir{background:color-mix(in srgb,var(--rd) 16%,transparent);color:var(--rd)}.ig{background:color-mix(in srgb,var(--gn) 16%,transparent);color:var(--gn)}
+#sheet>div{border-radius:26px 26px 0 0;animation:up .25s ease;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+#sheet>div::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--bd);margin:-4px auto 12px}
+#sheet>div{max-height:88vh;overflow:auto}
+.hero{background:linear-gradient(135deg,#15211e,#2b3d37)}
+.two>div{box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.two>div:first-child{background:linear-gradient(135deg,#0f8f67,#22c08f)}
+.two>div:last-child{background:linear-gradient(135deg,#b3321f,#e8604c)}
+.ent{padding:10px;border-radius:12px;margin-bottom:6px;border-bottom:0}
+.ent.eg{background:color-mix(in srgb,var(--gn) 10%,transparent);border-left:4px solid var(--gn)}
+.ent.er{background:color-mix(in srgb,var(--rd) 10%,transparent);border-left:4px solid var(--rd)}
+.abt{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.av.big2{width:56px;height:56px;font-size:24px;background:linear-gradient(135deg,#0a5f48,#17a67e)}
+.soc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.soc a{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;border-radius:14px;padding:10px;min-width:0;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.soc a:first-child{grid-column:1/-1}
+.soc i{font-style:normal;font-weight:800;width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;flex:none}
+.soc span{min-width:0}.soc b{display:block;font-size:14px}
+.soc small{display:block;font-size:11px;opacity:.92;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="sheet" onclick="if(event.target===this)closeS()"><div id="sh"></div></div>
+<div id="toast"></div>
+<div id="lock"></div>
+<script>
+const K='khata:v1';
+let S={p:[]},view=null,tab='all',q='',arm=null;
+try{const r=localStorage.getItem(K);if(r)S=JSON.parse(r)||S}catch(e){}
+if(!Array.isArray(S.p))S.p=[];
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bal=p=>p.e.reduce((a,x)=>a+x.a,0);
+const fm=n=>'Rs '+Math.abs(n).toLocaleString('en-US');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const tag=b=>b>0?'<span class="g">Lena hai</span>':b<0?'<span class="r">Dena hai</span>':'<span class="lbl">Barabar</span>';
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',1800)}
+function closeS(){$('#sheet').classList.remove('on')}
+const P='khata:pin';
+const gp=()=>{try{return localStorage.getItem(P)||''}catch(e){return ''}};
+function lockUI(){const l=$('#lock');if(!gp()){l.classList.remove('on');return}l.classList.add('on');l.innerHTML='<h1>🔒 Mera Khata</h1><input id="lp" type="password" inputmode="numeric" placeholder="PIN likhein" style="max-width:240px;text-align:center" oninput="if(this.value===gp()){$(\'#lock\').classList.remove(\'on\')}"><div class="lbl">PIN yaad rakhein</div>'}
+function setP(c){const v=c?'':$('#sp').value.trim();if(!c&&v.length<4){toast('Kam az kam 4 ankey');return}try{v?localStorage.setItem(P,v):localStorage.removeItem(P)}catch(e){}closeS();toast(v?'PIN lag gaya':'PIN hat gaya')}
+function setS(){openS(`<h1>Settings</h1><div class="lbl">PIN lock ${gp()?'(laga hua hai)':''}</div><input id="sp" type="password" inputmode="numeric" placeholder="Naya PIN (kam az kam 4 ankey)"><div class="row"><button class="btn" onclick="setP()">PIN lagayein</button>${gp()?'<button class="btn ghost" onclick="setP(1)">PIN hatayein</button>':''}</div><h1 style="margin-top:18px">Backup</h1><p class="lbl" style="margin:0 0 10px">Backup file (.json) kisi mehfooz jagah rakhein, jaise Drive ya WhatsApp. Wapas restore usi file se hoga.</p><button class="btn" style="width:100%;margin-bottom:8px" onclick="bkf()">⬇ Backup file save karein</button><button class="btn ghost" style="width:100%;margin-bottom:8px" onclick="csvf()">⬇ Excel (CSV) file save karein</button><label class="btn ghost" style="display:block;text-align:center;margin-bottom:8px">⬆ Backup file se restore karein<input type="file" accept=".json,application/json" onchange="rfile(this)" hidden></label><button class="btn ghost" style="width:100%;margin-bottom:10px" onclick="bk()">Backup copy karein</button><textarea id="rt" placeholder="Restore ke liye purana backup yahan paste karein"></textarea><button class="btn ghost" style="width:100%" onclick="rst()">Restore karein</button><p class="warn">Restore se maujooda khata badal jayega.</p>`)}
+function bk(){try{navigator.clipboard.writeText(JSON.stringify(S)).then(()=>toast('Backup copy ho gaya, kahin save kar lein'),()=>toast('Copy nahi ho saka'))}catch(e){toast('Copy nahi ho saka')}}
+function rst(){doR($('#rt').value)}
+function rfile(i){const f=i.files&&i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>doR(String(r.result));r.onerror=()=>toast('File nahi padh saka');r.readAsText(f)}
+function doR(t){try{const d=JSON.parse(t);if(!d||!Array.isArray(d.p)||!d.p.every(p=>p&&p.id&&typeof p.n=='string'&&Array.isArray(p.e)&&p.e.every(x=>x&&typeof x.a=='number')))throw 0;S=d;save();view=null;closeS();R();toast('Restore ho gaya')}catch(e){toast('Backup sahi nahi hai')}}
+const due=()=>{const n=S.p.filter(p=>p.due&&p.due<today()&&bal(p)>0).length;return n?`<div class="card r" style="margin-bottom:10px">${n} khate ki wapsi ki tareekh guzar chuki hai</div>`:''};
+const dtag=p=>p.due&&bal(p)>0?` · <span class="${p.due<today()?'r':''}">Wapsi ${esc(p.due)}</span>`:'';
+function dueS(){const p=S.p.find(x=>x.id==view);openS(`<h1>Wapsi ki tareekh</h1><input id="dd" type="date" value="${esc(p.due||'')}"><div class="row"><button class="btn ghost" onclick="setD('')">Hatayein</button><button class="btn" onclick="setD($('#dd').value)">Save</button></div>`)}
+function setD(v){S.p.find(x=>x.id==view).due=v;save();closeS();R()}
+function wa(p){const b=bal(p);let n=(p.ph||'').replace(/\D/g,'');if(n[0]=='0')n='92'+n.slice(1);const m=b>0?`Assalam o Alaikum ${p.n}, aap ka ${fm(b)} baqaya hai${p.due?' (wapsi: '+p.due+')':''}. Meharbani farma kar ada kar dein. Shukriya.`:b<0?`Assalam o Alaikum ${p.n}, hisaab ke mutabiq mujhe aap ko ${fm(b)} dene hain. Shukriya.`:`Assalam o Alaikum ${p.n}, hamara hisaab barabar hai. Shukriya.`;return 'https://wa.me/'+n+'?text='+encodeURIComponent(m)}
+const av=p=>{let h=0;for(const c of p.n)h=(h*31+c.charCodeAt(0))%360;return `<div class="av" style="background:hsl(${h} 55% 42%)">${esc((p.n.trim()[0]||'?').toUpperCase())}</div>`};
+const LINKS=[
+['WhatsApp','💬','#25a85a','https://wa.me/923412105106','+92 341 2105106'],
+['WhatsApp Channel','📢','#128c7e','https://www.whatsapp.com/channel/0029VbCNzQeISTkQR04DvX3r','Follow karein'],
+['Facebook','f','#1877f2','https://www.facebook.com/samibajwaisking','@samibajwaisking'],
+['Instagram','📸','linear-gradient(135deg,#f58529,#dd2a7b,#8134af)','https://www.instagram.com/samibajwaisking','@samibajwaisking'],
+['LinkedIn','in','#0a66c2','https://www.linkedin.com/in/samibajwa106','samibajwa106'],
+['Threads','@','#111','https://www.threads.com/@samibajwaisking','@samibajwaisking'],
+['GitHub','🐙','#24292f','https://github.com/samibajwaisking','samibajwaisking'],
+['Website','🌐','#7c3aed','https://samioutic.com','samioutic.com'],
+['Email','✉️','#d93025','mailto:samibajwa491@gmail.com','samibajwa491@gmail.com']];
+function aboutS(){openS(`<div class="abt"><div class="av big2">S</div><div><b style="font-size:18px">Sami Bajwa</b><br><small class="lbl">Full-Stack Developer &amp; AI Automation Specialist</small><br><small class="lbl">📍 Sargodha, Punjab, Pakistan</small></div></div><p style="margin:0 0 14px">Assalam o Alaikum! Main Sami Bajwa hoon, Full-Stack Developer aur AI Automation Specialist. Automation, workflows aur systems design par kaam karta hoon aur AI sikhata bhi hoon. Mera Khata maine isliye banayi ke dukandar aur chhote karobar wale bhai apna udhaar ka hisaab asaan aur saaf tareeqe se rakh sakein. Aap ki raaye mere liye qeemti hai, bila jhijhak rabta karein.</p><h1 style="font-size:18px">📞 Rabta</h1><div class="soc">${LINKS.map(l=>`<a target="_blank" rel="noopener" href="${l[3]}" style="background:${l[2]}"><i>${l[1]}</i><span><b>${l[0]}</b><small>${l[4]}</small></span></a>`).join('')}</div><button class="btn ghost" style="width:100%" onclick="closeS()">Band karein</button>`)}
+function printS(){if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()){toast('PDF ke liye CSV save karein ya Hisaab copy karein');return}try{window.print()}catch(e){toast('Print nahi ho saka')}}
+async function saveFile(n,t,m){
+if(window.claude&&claude.use){try{const d=await claude.use('downloads');if(!d){toast('Is jagah file save nahi ho sakti, Copy backup use karein');return}await d.save({filename:n,data:t});toast('File save ho gayi')}catch(e){toast(e&&e.code=='declined'?'Save nahi hua':'Is jagah file save nahi ho saki, Copy backup use karein')}return}
+const C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()){try{const {Filesystem,Share}=C.Plugins;const w=await Filesystem.writeFile({path:n,data:t,directory:'CACHE',encoding:'utf8'});await Share.share({title:n,url:w.uri,dialogTitle:'Backup kahan save karein?'});toast('File tayar hai')}catch(e){toast('File save nahi ho saki, Copy backup use karein')}return}
+try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;document.body.appendChild(a);a.click();a.remove();toast('File download ho rahi hai')}catch(e){toast('Download nahi ho saka')}}
+function bkf(){saveFile('mera-khata-backup-'+today()+'.json',JSON.stringify(S),'application/json')}
+function csvf(){if(!S.p.length){toast('Abhi koi khata nahi');return}
+const q=v=>{if(typeof v=='number')return v;let s=String(v==null?'':v);if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+const rows=[['Khata','Qisam','Phone','Tareekh','Tafseel','Maine diye','Mujhe mile','Balance']];
+S.p.forEach(p=>{let run=0;[...p.e].sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.id<b.id?-1:1).forEach(x=>{run+=x.a;rows.push([p.n,p.t=='c'?'Customer':'Supplier',p.ph||'',x.d,x.n||'',x.a>0?x.a:'',x.a<0?-x.a:'',run])})});
+saveFile('mera-khata-'+today()+'.csv','\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n'),'text/csv')}
+lockUI();
+function openS(h){$('#sh').innerHTML=h;$('#sheet').classList.add('on');const i=$('#sh input');if(i)setTimeout(()=>i.focus(),50)}
+
+function R(){$('#app').innerHTML=view?party():home()}
+function home(){
+  const lena=S.p.reduce((s,p)=>s+Math.max(bal(p),0),0),dena=S.p.reduce((s,p)=>s+Math.max(-bal(p),0),0);
+  return `<div class="top"><h1>📒 Mera Khata</h1><div class="row" style="gap:8px"><button class="gear" onclick="aboutS()">ℹ️</button><button class="gear" onclick="setS()">⚙️</button></div></div>${due()}
+  <div class="hero"><div class="lbl2">Net hisaab</div><div class="net">${fm(lena-dena)}</div><div class="lbl2">${lena>=dena?'Aap ko lena hai':'Aap ko dena hai'}</div><div class="two"><div><span>⬇ Total lena</span><b>${fm(lena)}</b></div><div><span>⬆ Total dena</span><b>${fm(dena)}</b></div></div></div>
+  <input id="q" placeholder="Naam se talash karein" value="${esc(q)}" oninput="q=this.value;L()">
+  <div class="tabs">${[['all','Sab'],['c','Customer'],['s','Supplier']].map(([k,n])=>`<button class="tab ${tab==k?'on':''}" onclick="tab='${k}';R()">${n}</button>`).join('')}</div>
+  <div id="list">${LH()}</div>
+  <button class="btn fab" onclick="newP()">+ Naya khata</button>`;
+}
+function LH(){
+  const l=S.p.filter(p=>(tab=='all'||p.t==tab)&&p.n.toLowerCase().includes(q.toLowerCase()));
+  if(!l.length)return `<div class="empty">${S.p.length?'Koi khata nahi mila.':'Abhi koi khata nahi. Neeche "+ Naya khata" dabayein.'}</div>`;
+  return l.map(p=>{const b=bal(p);return `<div class="card item" onclick="view='${p.id}';R();scrollTo(0,0)">${av(p)}<div class="mid"><b>${esc(p.n)}</b><br><small>${p.t=='c'?'Customer':'Supplier'}${p.ph?' · '+esc(p.ph):''}${dtag(p)}</small></div><div class="amt ${b>0?'g':b<0?'r':''}"><b>${fm(b)}</b><br><small>${tag(b)}</small></div></div>`}).join('');
+}
+function L(){$('#list').innerHTML=LH()}
+
+function newP(){openS(`<h1>Naya khata</h1>
+<input id="pn" placeholder="Naam">
+<input id="pp" type="tel" placeholder="Phone (zaroori nahi)">
+<select id="pt"><option value="c">Customer (mujhe lena hai)</option><option value="s">Supplier (mujhe dena hai)</option></select>
+<div class="row"><button class="btn ghost" onclick="closeS()">Cancel</button><button class="btn" onclick="addP()">Save</button></div>`)}
+function addP(){
+  const n=$('#pn').value.trim();if(!n){toast('Naam likhein');return}
+  S.p.unshift({id:uid(),n,ph:$('#pp').value.trim(),t:$('#pt').value,e:[]});save();closeS();R();
+}
+
+function party(){
+  const p=S.p.find(x=>x.id==view);if(!p){view=null;return home()}
+  const b=bal(p);let run=0;
+  const asc=[...p.e].sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.id<b.id?-1:1).map(x=>({...x,run:(run+=x.a)}));
+  const rows=asc.reverse().map(x=>`<div class="ent ${x.a>0?'er':'eg'}"><div class="ic ${x.a>0?'ir':'ig'}">${x.a>0?'↗':'↙'}</div><div class="mid"><b class="${x.a>0?'r':'g'}">${fm(x.a)}</b> <small>${x.a>0?'Maine diye':'Mujhe mile'}</small><br><small class="lbl">${esc(x.d)}${x.n?' · '+esc(x.n):''}</small></div><div style="text-align:right"><small class="lbl">Balance ${fm(x.run)}</small><br><button class="x" onclick="delE('${x.id}')">${arm==x.id?'Pakka? dobara dabayein':'Hatayein'}</button></div></div>`).join('');
+  return `<button class="back" onclick="view=null;arm=null;R()">← Wapis</button>
+  <div class="phero ${b>0?'pg':b<0?'pr':''}"><div class="row">${av(p)}<div><b>${esc(p.n)}</b><br><small>${p.t=='c'?'Customer':'Supplier'}${p.ph?' · '+esc(p.ph):''}</small></div></div><div class="big">${fm(b)}</div><div>${b>0?'Aap ko lena hai':b<0?'Aap ko dena hai':'Hisaab barabar'}</div></div>
+  <div class="row" style="margin-bottom:12px"><button class="btn rd" onclick="newE('gave')">↗ Maine diye</button><button class="btn gn" onclick="newE('got')">↙ Mujhe mile</button></div>
+  <div class="card">${rows||'<div class="empty">Abhi koi entry nahi.</div>'}</div>
+  <div class="row" style="margin-top:12px"><a class="btn" target="_blank" rel="noopener" href="${wa(p)}">WhatsApp yaad-dihani</a><button class="btn ghost" onclick="dueS()">${p.due?'Wapsi: '+esc(p.due):'Wapsi ki tareekh'}</button></div><div class="row" style="margin-top:10px"><button class="btn ghost" onclick="printS()">PDF statement</button><button class="btn ghost" onclick="cp()">Hisaab copy karein</button></div><div class="row" style="margin-top:10px"><button class="btn ghost" onclick="delP()">${arm==p.id?'Pakka? dobara dabayein':'Khata hatayein'}</button></div>`;
+}
+function newE(k){openS(`<h1>${k=='gave'?'Maine diye':'Mujhe mile'}</h1>
+<input id="ea" type="number" inputmode="decimal" min="0" placeholder="Raqam (Rs)">
+<input id="en" placeholder="Tafseel (zaroori nahi)">
+<input id="ed" type="date" value="${today()}">
+<div class="row"><button class="btn ghost" onclick="closeS()">Cancel</button><button class="btn ${k=='gave'?'rd':'gn'}" onclick="addE('${k}')">Save</button></div>`)}
+function addE(k){
+  const a=parseFloat($('#ea').value);if(!(a>0)){toast('Sahi raqam likhein');return}
+  const p=S.p.find(x=>x.id==view);
+  p.e.push({id:uid(),a:k=='gave'?a:-a,n:$('#en').value.trim(),d:$('#ed').value||today()});save();closeS();R();
+}
+function delE(id){
+  if(arm!=id){arm=id;R();return}
+  const p=S.p.find(x=>x.id==view);p.e=p.e.filter(x=>x.id!=id);arm=null;save();R();
+}
+function delP(){
+  if(arm!=view){arm=view;R();return}
+  S.p=S.p.filter(x=>x.id!=view);view=null;arm=null;save();R();
+}
+function cp(){
+  const p=S.p.find(x=>x.id==view),b=bal(p);
+  const t=`Khata: ${p.n}\n`+[...p.e].sort((a,b)=>a.d<b.d?-1:1).map(x=>`${x.d}  ${x.a>0?'Diye':'Mile'} ${fm(x.a)}${x.n?'  ('+x.n+')':''}`).join('\n')+`\n\nBalance: ${fm(b)} ${b>0?'(Lena hai)':b<0?'(Dena hai)':''}`;
+  try{navigator.clipboard.writeText(t).then(()=>toast('Copy ho gaya'),()=>toast('Copy nahi ho saka'))}catch(e){toast('Copy nahi ho saka')}
+}
+R();
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+</script>
+</body>
+</html>
